@@ -27,6 +27,7 @@ export default function App() {
   const [trackModalOpen, setTrackModalOpen] = useState(false);
   const [mapModalOpen, setMapModalOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
+  const [citizenRefreshKey, setCitizenRefreshKey] = useState(0);
 
   // Real Public stats
   const [publicStats, setPublicStats] = useState(null);
@@ -231,11 +232,17 @@ export default function App() {
           /* Role-based Logged In Views */
           <div>
             {user.role === 'citizen' && (
-              <CitizenDashboard onNewComplaint={() => setReportModalOpen(true)} />
+              <CitizenDashboard
+                onNewComplaint={() => setReportModalOpen(true)}
+                onOpenTrack={() => setTrackModalOpen(true)}
+                onOpenMap={() => setMapModalOpen(true)}
+                onOpenChat={() => setChatOpen(true)}
+                refreshTrigger={citizenRefreshKey}
+              />
             )}
 
             {(user.role === 'municipal_admin' || user.role === 'supervisor') && (
-              <AdminDashboard />
+              <AdminDashboard onOpenChat={() => setChatOpen(true)} />
             )}
 
             {user.role === 'field_worker' && (
@@ -278,6 +285,7 @@ export default function App() {
               onSuccess={() => {
                 setReportModalOpen(false);
                 fetchPublicStats();
+                setCitizenRefreshKey((k) => k + 1);
               }}
               onCancel={() => setReportModalOpen(false)}
             />

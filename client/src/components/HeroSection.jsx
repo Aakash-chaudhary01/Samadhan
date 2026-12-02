@@ -5,7 +5,7 @@ export default function HeroSection({ onExplore, onMeetCreatures, onOpenAuth, on
   const [activeLang, setActiveLang] = useState('EN');
 
   return (
-    <div className="relative min-h-screen bg-[#07090d] text-white flex flex-col justify-between overflow-hidden selection:bg-rose-600 selection:text-white">
+    <div className="relative min-h-screen hero-night-bg text-white flex flex-col justify-between overflow-hidden selection:bg-rose-600 selection:text-white">
       {/* Background: Minimal, premium, editorial, mysterious dark aesthetic - No statues, flowers, or artwork */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] h-[550px] bg-gradient-to-b from-slate-900/40 via-emerald-950/15 to-transparent blur-3xl opacity-60"></div>
@@ -142,7 +142,7 @@ export default function HeroSection({ onExplore, onMeetCreatures, onOpenAuth, on
             {/* Card 1 */}
             <div
               onClick={onExplore}
-              className="group cursor-pointer rounded-2xl bg-white/[0.04] border border-white/10 p-5 hover:border-rose-500/50 hover:bg-white/[0.07] transition-all duration-300"
+              className="group cursor-pointer rounded-2xl bg-[#07090d]/55 backdrop-blur-[6px] border border-white/10 p-5 hover:border-rose-500/50 hover:bg-[#07090d]/70 transition-all duration-300"
             >
               <div className="w-8 h-8 rounded-lg bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-[#e11d48] mb-4">
                 <MapPin className="w-4 h-4" />
@@ -158,7 +158,7 @@ export default function HeroSection({ onExplore, onMeetCreatures, onOpenAuth, on
             {/* Card 2 */}
             <div
               onClick={onMeetCreatures}
-              className="group cursor-pointer rounded-2xl bg-white/[0.04] border border-white/10 p-5 hover:border-emerald-500/50 hover:bg-white/[0.07] transition-all duration-300"
+              className="group cursor-pointer rounded-2xl bg-[#07090d]/55 backdrop-blur-[6px] border border-white/10 p-5 hover:border-emerald-500/50 hover:bg-[#07090d]/70 transition-all duration-300"
             >
               <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
                 <Sparkles className="w-4 h-4" />
@@ -174,7 +174,7 @@ export default function HeroSection({ onExplore, onMeetCreatures, onOpenAuth, on
             {/* Card 3 */}
             <div
               onClick={() => onOpenAuth && onOpenAuth('municipal')}
-              className="group cursor-pointer rounded-2xl bg-white/[0.04] border border-white/10 p-5 hover:border-blue-500/50 hover:bg-white/[0.07] transition-all duration-300"
+              className="group cursor-pointer rounded-2xl bg-[#07090d]/55 backdrop-blur-[6px] border border-white/10 p-5 hover:border-blue-500/50 hover:bg-[#07090d]/70 transition-all duration-300"
             >
               <div className="w-8 h-8 rounded-lg bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 mb-4">
                 <ShieldCheck className="w-4 h-4" />
